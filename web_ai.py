@@ -225,7 +225,7 @@ if prompt:
                                 ]
                             })
                         else:
-                            model_dipakai = "llama-3.3-70b-versatile"
+                            model_dipakai = "openai/gpt-oss-120b"
                             messages_api.append({"role": "user", "content": prompt})
 
                         completion = client.chat.completions.create(
