@@ -330,7 +330,7 @@ if prompt:
                             ]
                         })
                     else:
-                        model_dipakai = "llama-3.1-8b-instant"
+                        model_dipakai = "openai/gpt-oss-120b"
                         messages_api.append({"role": "user", "content": prompt})
 
                     def stream_chat():
