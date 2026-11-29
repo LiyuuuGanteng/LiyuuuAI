@@ -124,7 +124,7 @@ with st.sidebar:
     }
 
     st.divider()
-    st.caption("🎧 Mood: Lo-fi Chill • Cloud Engine ⚡")
+    st.caption("🎧 Mood: Lo-fi Chill • Groq Cloud ⚡")
 
 # 6. PEMBAGIAN LAYAR UTAMA: KOLOM TENGAH (CHAT) & KOLOM KANAN (PROFIL + FITUR)
 col_chat, col_right = st.columns([2.3, 1], gap="large")
@@ -207,12 +207,7 @@ if prompt:
             else:
                 with st.spinner("LiyuuuAI lagi ngetik..."):
                     try:
-                        url = "/".join(["https://groq.com", "v1", "chat", "completions"])
-                        headers = {
-                            "Authorization": f"Bearer {GROQ_API_KEY}",
-                            "Content-Type": "application/json"
-                        }
-
+                        client = Groq(api_key=GROQ_API_KEY)
                         messages_api = [{"role": "system", "content": instruksi_mode[mode]}]
                         for m in st.session_state.messages[-6:-1]:
                             messages_api.append({"role": m["role"], "content": m["content"]})
@@ -233,21 +228,14 @@ if prompt:
                             model_dipakai = "llama-3.3-70b-versatile"
                             messages_api.append({"role": "user", "content": prompt})
 
-                        payload = {
-                            "model": model_dipakai,
-                            "messages": messages_api,
-                            "temperature": kreativitas,
-                            "max_tokens": 700
-                        }
-
-                        res = requests.post(url, headers=headers, json=payload, timeout=15)
-                        if res.status_code == 200:
-                            data = res.json()
-                            daftar_pilihan = data.get("choices", [])
-                            jawaban = daftar_pilihan[0]["message"]["content"]
-                            st.markdown(jawaban)
-                            st.session_state.messages.append({"role": "assistant", "content": jawaban})
-                        else:
-                            st.error(f"Error ({res.status_code}): {res.text}")
+                        completion = client.chat.completions.create(
+                            model=model_dipakai,
+                            messages=messages_api,
+                            temperature=kreativitas,
+                            max_tokens=700
+                        )
+                        jawaban = completion.choices[0].message.content
+                        st.markdown(jawaban)
+                        st.session_state.messages.append({"role": "assistant", "content": jawaban})
                     except Exception as e:
-                        st.error(f"Koneksi terganggu: {e}")
+                        st.error(f"Terjadi kesalahan: {e}")
