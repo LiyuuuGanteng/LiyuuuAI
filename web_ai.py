@@ -172,7 +172,7 @@ if "quick_prompt" not in st.session_state:
     st.session_state.quick_prompt = None
 # 5. PANEL KIRI (Sidebar)
 with st.sidebar:
-    st.markdown("### ✨ LiyuuuAI `2.5`")
+    st.markdown("### ✨ LiyuuuAI")
     st.caption("Teman nongkrong digital yang selalu nyambung.")
     
     if st.button("➕ Mulai Chat Baru", use_container_width=True):
@@ -262,7 +262,7 @@ with col_right:
 with col_chat:
     st.markdown("""
     <div class="hero-banner">
-        <span class="pill-tag">✨ AI Bestie • Ultra Fast</span>
+        <span class="pill-tag">✨Teman Ngobrol</span>
         <p class="hero-title">Hai! Lagi pengen bahas apa nih?</p>
         <p class="hero-sub">Mau tanya tugas, cari ide seru, atau sekadar cerita santai—gas langsung ketik di bawah!</p>
     </div>
