@@ -1,5 +1,5 @@
 import streamlit as st
-import requests
+from groq import Groq
 import base64
 from io import BytesIO
 from PIL import Image
