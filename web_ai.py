@@ -346,9 +346,10 @@ if prompt:
                             stream=True
                         )
                         for chunk in stream:
-                            if chunk.choices and chunk.choices.delta.content:
-                                teks = chunk.choices.delta.content
-                                for huruf in teks:
+                            pilihan = next(iter(chunk.choices), None)
+                                if pilihan and pilihan.delta and pilihan.delta.content:
+                                    teks = pilihan.delta.content
+                                    for huruf in teks:
                                     yield huruf
                                     if huruf in ".!?":
                                         time.sleep(0.18)
