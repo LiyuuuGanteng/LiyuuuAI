@@ -4,6 +4,7 @@ import base64
 from io import BytesIO
 from PIL import Image
 import random
+import time
 
 # 1. Pengaturan Halaman Utama
 st.set_page_config(
@@ -13,7 +14,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# 2. Custom CSS (Persis Desain Aurora Glass & Chat Bubble Dua Arah)
+# 2. Custom CSS (Aurora Glass & Modern Chat)
 st.markdown("""
 <style>
     @import url('https://googleapis.com');
@@ -225,7 +226,7 @@ with st.sidebar:
     }
 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.caption("🎧 Vibe: Lo-fi Chill • Streaming Active")
+    st.caption("🎧 Vibe: Lo-fi Chill • Human Typing Active")
 
 # 6. PEMBAGIAN LAYAR: KOLOM TENGAH (CHAT) & KOLOM KANAN (WIDGET)
 col_chat, col_right = st.columns([2.4, 1], gap="large")
@@ -296,7 +297,7 @@ with col_chat:
         with st.chat_message(message["role"], avatar=avatar):
             st.markdown(message["content"])
 
-# 7. KOTAK KETIK DI PALING BAWAH & STREAMING BALASAN PER KATA
+# 7. KOTAK KETIK DI PALING BAWAH & RITME MENGETIK ALAMI MANUSIA
 user_input = st.chat_input("Ketik obrolanmu di sini...")
 prompt = user_input or st.session_state.quick_prompt
 st.session_state.quick_prompt = None
@@ -333,6 +334,9 @@ if prompt:
                         model_dipakai = "openai/gpt-oss-120b"
                         messages_api.append({"role": "user", "content": prompt})
 
+                    with st.spinner("LiyuuuAI lagi ngetik..."):
+                        time.sleep(1.1)
+
                     def stream_chat():
                         stream = client.chat.completions.create(
                             model=model_dipakai,
@@ -342,8 +346,16 @@ if prompt:
                             stream=True
                         )
                         for chunk in stream:
-                            if chunk.choices and chunk.choices[0].delta.content:
-                                yield chunk.choices[0].delta.content
+                            if chunk.choices and chunk.choices.delta.content:
+                                teks = chunk.choices.delta.content
+                                for huruf in teks:
+                                    yield huruf
+                                    if huruf in ".!?":
+                                        time.sleep(0.18)
+                                    elif huruf in ",\n":
+                                        time.sleep(0.09)
+                                    else:
+                                        time.sleep(0.022)
 
                     jawaban = st.write_stream(stream_chat())
                     st.session_state.messages.append({"role": "assistant", "content": jawaban})
