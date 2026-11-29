@@ -74,7 +74,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# 3. Ambil API Key Groq dari Secrets Streamlit Cloud (Aman dari blokir GitHub)
+# 3. Ambil API Key Groq dari Secrets Streamlit Cloud
 GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", "")
 
 # 4. Inisialisasi State
@@ -207,7 +207,7 @@ if prompt:
             else:
                 with st.spinner("LiyuuuAI lagi ngetik..."):
                     try:
-                        url = "/".join(["https://groq.com", "openai", "v1", "chat", "completions"])
+                        url = "/".join(["https://groq.com", "v1", "chat", "completions"])
                         headers = {
                             "Authorization": f"Bearer {GROQ_API_KEY}",
                             "Content-Type": "application/json"
@@ -243,8 +243,8 @@ if prompt:
                         res = requests.post(url, headers=headers, json=payload, timeout=15)
                         if res.status_code == 200:
                             data = res.json()
-                            pilihan_pertama = data["choices"][0]
-                            jawaban = pilihan_pertama["message"]["content"]
+                            daftar_pilihan = data.get("choices", [])
+                            jawaban = daftar_pilihan[0]["message"]["content"]
                             st.markdown(jawaban)
                             st.session_state.messages.append({"role": "assistant", "content": jawaban})
                         else:
