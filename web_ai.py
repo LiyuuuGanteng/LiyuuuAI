@@ -35,7 +35,6 @@ st.markdown("""
         100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.45); }
     }
 
-    /* Latar Belakang Aurora Deep Space */
     .stApp {
         background: 
             radial-gradient(circle at 12% 12%, rgba(99, 102, 241, 0.28) 0%, transparent 45%),
@@ -49,14 +48,12 @@ st.markdown("""
         background: transparent !important;
     }
 
-    /* Sidebar Kaca Buram */
     [data-testid="stSidebar"] {
         background: rgba(13, 18, 30, 0.82) !important;
         backdrop-filter: blur(22px);
         border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Banner Hero Berpendar Cyan-Ungu */
     .hero-banner {
         background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(99, 102, 241, 0.16), rgba(236, 72, 153, 0.12));
         backdrop-filter: blur(18px);
@@ -95,7 +92,6 @@ st.markdown("""
         margin: 6px 0 0 0;
     }
 
-    /* Kartu Kanan dengan Efek Hover & Glow */
     .glass-widget {
         background: rgba(255, 255, 255, 0.045);
         backdrop-filter: blur(18px);
@@ -111,7 +107,6 @@ st.markdown("""
         background: rgba(255, 255, 255, 0.07);
     }
 
-    /* Avatar Melayang */
     .floating-avatar {
         width: 82px;
         height: 82px;
@@ -125,7 +120,6 @@ st.markdown("""
         animation: float 3.5s ease-in-out infinite, pulseGlow 4s infinite;
     }
 
-    /* Gelembung Chat Modern */
     [data-testid="stChatMessage"] {
         background: rgba(26, 33, 54, 0.68) !important;
         backdrop-filter: blur(14px);
@@ -141,7 +135,6 @@ st.markdown("""
         line-height: 1.65;
     }
 
-    /* Tombol Pil Berwarna */
     .stButton > button {
         width: 100%;
         border-radius: 14px !important;
@@ -160,7 +153,6 @@ st.markdown("""
         box-shadow: 0 10px 22px -5px rgba(236, 72, 153, 0.5) !important;
     }
 
-    /* Kotak Ketik Bawah */
     [data-testid="stChatInput"] textarea {
         border-radius: 22px !important;
         background: rgba(18, 24, 42, 0.92) !important;
@@ -345,7 +337,7 @@ if prompt:
                             max_tokens=700,
                             stream=True
                         )
-                                                for chunk in stream:
+                        for chunk in stream:
                             pilihan = next(iter(chunk.choices), None)
                             if pilihan and pilihan.delta and pilihan.delta.content:
                                 teks = pilihan.delta.content
@@ -357,6 +349,7 @@ if prompt:
                                         time.sleep(0.09)
                                     else:
                                         time.sleep(0.022)
+
                     jawaban = st.write_stream(stream_chat())
                     st.session_state.messages.append({"role": "assistant", "content": jawaban})
                 except Exception as e:
