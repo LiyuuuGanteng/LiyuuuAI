@@ -345,11 +345,11 @@ if prompt:
                             max_tokens=700,
                             stream=True
                         )
-                        for chunk in stream:
+                                                for chunk in stream:
                             pilihan = next(iter(chunk.choices), None)
                             if pilihan and pilihan.delta and pilihan.delta.content:
-                                    teks = pilihan.delta.content
-                                    for huruf in teks:
+                                teks = pilihan.delta.content
+                                for huruf in teks:
                                     yield huruf
                                     if huruf in ".!?":
                                         time.sleep(0.18)
@@ -357,7 +357,6 @@ if prompt:
                                         time.sleep(0.09)
                                     else:
                                         time.sleep(0.022)
-
                     jawaban = st.write_stream(stream_chat())
                     st.session_state.messages.append({"role": "assistant", "content": jawaban})
                 except Exception as e:
