@@ -347,7 +347,7 @@ if prompt:
                         )
                         for chunk in stream:
                             pilihan = next(iter(chunk.choices), None)
-                                if pilihan and pilihan.delta and pilihan.delta.content:
+                            if pilihan and pilihan.delta and pilihan.delta.content:
                                     teks = pilihan.delta.content
                                     for huruf in teks:
                                     yield huruf
